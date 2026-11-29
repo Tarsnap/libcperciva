@@ -7,6 +7,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* Handle compiler warnings about implicit variable conversion in PARSENUM. */
 #ifdef __clang__
@@ -185,6 +186,16 @@ parsenum_unsigned(const char * s, uintmax_t min, uintmax_t max,
 
 	/* Sanity check. */
 	assert(s != NULL);
+
+	/*
+	 * strtoumax() accepts a leading '-' and negates modulo UINTMAX_MAX + 1.
+	 * A negative string is outside the range of any unsigned type, even
+	 * when the wrapped value fits in the target type.
+	 */
+	if (s[strspn(s, " \t\n\v\f\r")] == '-') {
+		errno = ERANGE;
+		return (0);
+	}
 
 	val = strtoumax(s, &eptr, base);
 	if (eptr == s || (!trailing && (*eptr != '\0')))
