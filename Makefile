@@ -22,6 +22,7 @@ TESTS=	perftests/http							\
 	tests/getopt							\
 	tests/getopt-longjmp						\
 	tests/heap							\
+	tests/http							\
 	tests/humansize							\
 	tests/ipc_sync							\
 	tests/json							\
