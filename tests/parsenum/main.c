@@ -290,6 +290,13 @@ main(int argc, char * argv[])
 	TEST2_SUCCESS("2345", size_t, 2345);
 	TEST2_FAILURE("abcd", size_t, EINVAL);
 
+	/* Negative strings are out of range for unsigned integer types. */
+	TEST2_FAILURE("-1", size_t, ERANGE);
+	TEST2_FAILURE("-18446744073709551615", size_t, ERANGE);
+	TEST2_FAILURE("\t-1", uintmax_t, ERANGE);
+	TEST4_FAILURE("-1", size_t, 0, UINTMAX_MAX, ERANGE);
+	TEST_EX4_FAILURE("-1", size_t, ERANGE, 10, 0);
+
 	TEST2_SUCCESS("0XffffFFFF", uint32_t, UINT32_MAX);
 	TEST2_FAILURE("ffffFFFF", uint32_t, EINVAL);
 	TEST2_FAILURE("0XfffffFFFF", uint32_t, ERANGE);
