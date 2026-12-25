@@ -36,6 +36,13 @@ static struct jsontest {
 	/* Non-7-bit-clean. */
 	{ "{\"tête\":\"oui\"}", "tête", "\"oui\"}"},
 	{ "{\"t\u00EAte\":\"oui\"}", "t\u00EAte", "\"oui\"}"},
+	/* Unicode escapes in member names (issue #591). */
+	{ "{\"\\u0049tem\":{\"x\":1}}", "Item", "{\"x\":1}}"},
+	{ "{\"\\u0078\":1}", "x", "1}"},
+	{ "{\"\\u0022\":1}", "\"", "1}"},
+	{ "{\"t\\u00EAte\":\"oui\"}", "tête", "\"oui\"}"},
+	/* Surrogate pairs for characters above U+FFFF. */
+	{ "{\"\\uD83D\\uDE00\":\"emoji\"}", "\xF0\x9F\x98\x80", "\"emoji\"}"},
 };
 
 int
