@@ -589,7 +589,8 @@ gotheaders(struct http_cookie * H, uint8_t * buf, size_t buflen)
 	 * server can send a 1xx response whenever it likes and we must be
 	 * prepared to accept it (but we may ignore it).
 	 */
-	if ((H->res.status >= 100) && (H->res.status <= 199)) {
+	if ((H->res.status >= 100) && (H->res.status <= 199) &&
+	    (H->res.status != 101)) {
 		/* Free the headers. */
 		free(H->res_head);
 		free(H->res.headers);
@@ -604,7 +605,8 @@ gotheaders(struct http_cookie * H, uint8_t * buf, size_t buflen)
 
 	/* If we don't expect any body, we can perform the callback now. */
 	if ((H->req_ishead != 0) ||
-	    (H->res.status == 204) || (H->res.status == 304)) {
+	    (H->res.status == 101) || (H->res.status == 204) ||
+	    (H->res.status == 304)) {
 		H->res.bodylen = 0;
 		H->res.body = NULL;
 		return (docallback(H));
